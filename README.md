@@ -11,7 +11,7 @@
 
 This is a historical simulation, prepared in December 2026 after the performance window. Every selection, valuation, timing and weighting rule uses only information available on or before the formation date, Friday 31 July 2026. It is an educational exercise and not investment advice.
 
-**Dashboard web link:** [web link to be inserted]
+**Dashboard web link:** https://deviprasad1809.github.io/nse-value-portfolio-shiny/ (source: https://github.com/deviprasad1809/nse-value-portfolio-shiny)
 
 ## Summary
 

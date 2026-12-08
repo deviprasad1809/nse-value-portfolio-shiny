@@ -27,7 +27,7 @@ SUBJECT = "Practical Assignment - Financial Analytics (2026-27)"
 TITLE = "Equity Portfolio Construction, Performance Attribution and Interactive Dashboard Development using R Shiny"
 SUBMITTED = "08 December 2026"
 FONT = "Times New Roman"
-DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "") or "[web link to be inserted]"
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "") or "https://deviprasad1809.github.io/nse-value-portfolio-shiny/"
 
 perf = S("perf_summary.csv").set_index("scheme")
 sel = S("selected_stocks.csv"); sig = S("entry_signals.csv"); W = S("weights.csv"); div = S("diversification.csv").set_index("scheme")
@@ -440,7 +440,8 @@ def build_summary():
     H("What this means for you")
     para(d, "Three months is too short to judge a strategy designed for three years or more, and the lead over the index is not yet statistically meaningful. "
             "The reasons for owning each company remain in place. We will review the holdings, redeploy the cash released by the PFC sale and check each "
-            "company against its warning signs at the next scheduled review. The interactive dashboard lets you explore the results by stock, sector and date.")
+            "company against its warning signs at the next scheduled review. The interactive dashboard lets you explore the results by stock, sector and "
+            f"date: {DASHBOARD_URL} (allow about half a minute for the first load).")
     p = d.add_paragraph(); r = p.add_run("This is an academic historical simulation prepared for coursework at Sri Balaji University, Pune, using information "
                                          "available on 31 July 2026. It is not investment advice. Past performance does not indicate future results.")
     r.italic = True; r.font.size = Pt(9)
