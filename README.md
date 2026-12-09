@@ -11,7 +11,10 @@
 
 This is a historical simulation, prepared in December 2026 after the performance window. Every selection, valuation, timing and weighting rule uses only information available on or before the formation date, Friday 31 July 2026. It is an educational exercise and not investment advice.
 
-**Dashboard web link:** https://deviprasad1809.github.io/nse-value-portfolio-shiny/ (source: https://github.com/deviprasad1809/nse-value-portfolio-shiny)
+**Dashboard web links:**
+- shinyapps.io (server, opens in a few seconds): https://deviprasad1809.shinyapps.io/value-portfolio-dashboard/
+- GitHub Pages (Shinylive, runs in the browser; first load about 30 seconds): https://deviprasad1809.github.io/nse-value-portfolio-shiny/
+- Source code: https://github.com/deviprasad1809/nse-value-portfolio-shiny
 
 ## Summary
 
@@ -65,6 +68,7 @@ MM2527104_Devi_Prasad_Samantaray_Financial_Analytics/
     06_build_reports.py                   helper: research report, executive summary and PDFs (python-docx and MS Word)
     07_dashboard_screenshots.R            helper: screenshots of every dashboard panel (headless Chrome)
     08_export_shinylive.R                 helper: exports the dashboard as a static website (docs/) for GitHub Pages
+    09_deploy_shinyapps.R                 helper: publishes the dashboard to shinyapps.io
     run_all.R                             runs scripts 01-05 in order
   app/
     app.R                                 R Shiny dashboard (10 panels); reads data/rds/dashboard_data.rds and computes everything at run time
@@ -125,7 +129,7 @@ python scripts/06_build_reports.py --pdf
   1. Start the app with `shiny::runApp("app", port = 4567)`.
   2. In a second session, run `Rscript scripts/07_dashboard_screenshots.R`.
 - **Web version.** Run `Rscript scripts/08_export_shinylive.R` to rebuild `docs/`, which GitHub Pages publishes from the main branch. The site runs R in the browser (webR), so the first load takes about 30 seconds.
-- **Deploying to a Shiny server** instead, for example shinyapps.io: copy `data/rds/dashboard_data.rds` next to `app.R`, then run `rsconnect::deployApp("app")`.
+- **shinyapps.io.** Save your account once with `rsconnect::setAccountInfo(...)` (from shinyapps.io > Account > Tokens), then run `Rscript scripts/09_deploy_shinyapps.R`. The script bundles `app.R`, `fa_functions.R` and `dashboard_data.rds` and redeploys the app under the same link.
 
 ## Conventions
 

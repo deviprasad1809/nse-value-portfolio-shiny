@@ -27,7 +27,8 @@ SUBJECT = "Practical Assignment - Financial Analytics (2026-27)"
 TITLE = "Equity Portfolio Construction, Performance Attribution and Interactive Dashboard Development using R Shiny"
 SUBMITTED = "08 December 2026"
 FONT = "Times New Roman"
-DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "") or "https://deviprasad1809.github.io/nse-value-portfolio-shiny/"
+DASHBOARD_URL = "https://deviprasad1809.shinyapps.io/value-portfolio-dashboard/"   # shinyapps.io (server)
+DASHBOARD_URL_ALT = "https://deviprasad1809.github.io/nse-value-portfolio-shiny/"   # GitHub Pages (Shinylive)
 
 perf = S("perf_summary.csv").set_index("scheme")
 sel = S("selected_stocks.csv"); sig = S("entry_signals.csv"); W = S("weights.csv"); div = S("diversification.csv").set_index("scheme")
@@ -361,8 +362,9 @@ def build_report():
             "thesis for the selected stock and its technical chart), Performance, Risk and Diversification, Risk-Adjusted Metrics (with definitions), Tail Risk, "
             "Attribution, Optimization, Interactive Filters (the selection as a sub-portfolio with a downloadable table) and Investor Commentary, written "
             "from the data. The styling is grayscale, with colour kept for positive and negative bars.")
-    para(d, f"The dashboard is published as a static Shinylive site, which runs R in the reader's browser and needs no server: {DASHBOARD_URL}. "
-            "Its inputs are stored in data/rds/dashboard_data.rds. The first visit takes about half a minute while R loads in the browser.")
+    para(d, f"The dashboard is published on shinyapps.io at {DASHBOARD_URL}. A second copy runs as a static Shinylive site on GitHub Pages, "
+            f"with R executing in the reader's browser, at {DASHBOARD_URL_ALT}; its first load takes about half a minute. Both read the same "
+            "inputs, stored in data/rds/dashboard_data.rds.")
     figure(d, SHOT("01_Executive_Overview.png"), "Figure 6. Dashboard, Executive Overview panel", 15.5)
     para(d, "Four points stand out for an investor. In a falling market the portfolio lost less than the index because its low-beta, low-correlation "
             "construction worked as intended. Over this short window the gain came from sector positioning rather than from picking stocks within sectors. The "
@@ -393,7 +395,7 @@ def build_report():
             "AI tools assisted with coding and drafting; the analysis, choices and conclusions are the author's.", size=11)
     H("Appendix: Supporting files", 2)
     para(d, "Workbook: reports/MM2527104_Devi_Prasad_Samantaray_Screening_Scorecard.xlsx. R scripts: scripts/01-04 (with helpers 00, 05 and 07). Data: data/. "
-            f"Dashboard: app/app.R (web link: {DASHBOARD_URL}), inputs in data/rds, screenshots in output/dashboard_screenshots. "
+            f"Dashboard: app/app.R (web links: {DASHBOARD_URL} and {DASHBOARD_URL_ALT}), inputs in data/rds, screenshots in output/dashboard_screenshots. "
             "CSV outputs for all portfolio versions: data/performance_evaluation_master.csv, data/risk_return_contribution_all_portfolios.csv, "
             "data/return_attribution_all_portfolios.csv. Charts and tables: output/charts_and_tables.", size=11)
 
@@ -441,7 +443,7 @@ def build_summary():
     para(d, "Three months is too short to judge a strategy designed for three years or more, and the lead over the index is not yet statistically meaningful. "
             "The reasons for owning each company remain in place. We will review the holdings, redeploy the cash released by the PFC sale and check each "
             "company against its warning signs at the next scheduled review. The interactive dashboard lets you explore the results by stock, sector and "
-            f"date: {DASHBOARD_URL} (allow about half a minute for the first load).")
+            f"date: {DASHBOARD_URL}")
     p = d.add_paragraph(); r = p.add_run("This is an academic historical simulation prepared for coursework at Sri Balaji University, Pune, using information "
                                          "available on 31 July 2026. It is not investment advice. Past performance does not indicate future results.")
     r.italic = True; r.font.size = Pt(9)
